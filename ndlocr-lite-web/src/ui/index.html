@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NDLOCR-Lite Web</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-left">
+      <h1 class="title">NDLOCR-Lite <span class="badge">Web</span></h1>
+      <p class="subtitle" data-i18n="subtitle">ブラウザで動作する軽量OCR</p>
+    </div>
+    <div class="header-right">
+      <button id="langToggle" class="btn btn-sm" title="言語切替">EN / JA</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- 初期化パネル -->
+    <section id="initPanel" class="panel">
+      <div class="panel-body center">
+        <p data-i18n="init_message">モデルをロードしています...</p>
+        <div class="progress-bar">
+          <div id="initProgress" class="progress-fill" style="width: 0%"></div>
+        </div>
+        <p id="initStatus" class="status-text"></p>
+        <button id="initBtn" class="btn btn-primary" data-i18n="init_btn">モデルをロード</button>
+      </div>
+    </section>
+
+    <!-- 処理パネル -->
+    <section id="processPanel" class="panel" style="display: none;">
+      <div class="panel-body">
+        <!-- 入力エリア -->
+        <div class="input-area">
+          <div
+            id="dropZone"
+            class="drop-zone"
+            data-i18n-placeholder="drop_message"
+          >
+            <div class="drop-zone-content">
+              <svg class="drop-icon" viewBox="0 0 24 24" width="48" height="48">
+                <path fill="currentColor" d="M19 7v3h-2V7h-3V5h3V2h2v3h3v2h-3zm-3 4V8h-3V5H5a2 2 0 00-2 2v12a2 2 0 002 2h12a2 2 0 002-2v-5h-3zm-9 6l3-4 2 2.5L15 12l4 5H5z"/>
+              </svg>
+              <p data-i18n="drop_message">画像をドラッグ&ドロップ、またはクリックして選択</p>
+              <input id="fileInput" type="file" accept="image/*" class="hidden-input" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 進捗表示 -->
+        <div id="progressArea" class="progress-area" style="display: none;">
+          <div class="progress-bar">
+            <div id="ocrProgress" class="progress-fill" style="width: 0%"></div>
+          </div>
+          <p id="ocrStatus" class="status-text"></p>
+        </div>
+
+        <!-- 結果エリア -->
+        <div id="resultArea" class="result-area" style="display: none;">
+          <div class="result-tabs">
+            <button class="tab active" data-tab="text" data-i18n="tab_text">テキスト</button>
+            <button class="tab" data-tab="visual" data-i18n="tab_visual">可視化</button>
+            <button class="tab" data-tab="json" data-i18n="tab_json">JSON</button>
+          </div>
+
+          <div id="tabText" class="tab-content active">
+            <textarea id="resultText" class="result-textarea" readonly></textarea>
+            <button id="copyBtn" class="btn btn-sm" data-i18n="copy_btn">コピー</button>
+          </div>
+
+          <div id="tabVisual" class="tab-content" style="display: none;">
+            <canvas id="vizCanvas" class="viz-canvas"></canvas>
+          </div>
+
+          <div id="tabJson" class="tab-content" style="display: none;">
+            <textarea id="resultJson" class="result-textarea" readonly></textarea>
+          </div>
+
+          <div class="download-btns">
+            <button id="dlText" class="btn btn-sm" data-i18n="dl_text">TXT ダウンロード</button>
+            <button id="dlJson" class="btn btn-sm" data-i18n="dl_json">JSON ダウンロード</button>
+            <button id="dlXml" class="btn btn-sm" data-i18n="dl_xml">XML ダウンロード</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>
+      <a href="https://github.com/ndl-lab/ndlocr-lite" target="_blank">NDLOCR-Lite</a>
+      — National Diet Library, Japan — CC BY 4.0
+    </p>
+  </footer>
+
+  <script type="module" src="./app.ts"></script>
+</body>
+</html>
