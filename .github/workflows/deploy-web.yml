@@ -36,11 +36,7 @@ jobs:
         run: cp src/model/*.onnx ndlocr-lite-web/public/models/
 
       - name: Copy WASM files
-        run: |
-          cp ndlocr-lite-web/node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.wasm ndlocr-lite-web/public/
-          cp ndlocr-lite-web/node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.mjs ndlocr-lite-web/public/
-          cp ndlocr-lite-web/node_modules/onnxruntime-web/dist/ort-wasm-simd.wasm ndlocr-lite-web/public/
-          cp ndlocr-lite-web/node_modules/onnxruntime-web/dist/ort-wasm-simd.mjs ndlocr-lite-web/public/
+        run: cp ndlocr-lite-web/node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded*.{wasm,mjs} ndlocr-lite-web/public/
 
       - name: Build
         run: npm run build
