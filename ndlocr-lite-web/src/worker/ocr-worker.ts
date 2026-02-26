@@ -9,7 +9,7 @@ import type { WorkerRequest, WorkerResponse, ModelConfig } from '../core/types';
 
 // WASM環境設定（InferenceSession.create前に設定する必要がある）
 // 1. WASMファイルパスを明示指定（public/に配置済み）
-const baseUrl = self.location.origin + '/';
+const baseUrl = self.location.origin + import.meta.env.BASE_URL;
 ort.env.wasm.wasmPaths = baseUrl;
 // 2. シングルスレッドモード（SharedArrayBuffer不要で安定動作）
 ort.env.wasm.numThreads = 1;

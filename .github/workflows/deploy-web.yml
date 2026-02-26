@@ -1,0 +1,59 @@
+name: Deploy Web to GitHub Pages
+
+on:
+  push:
+    branches: [web]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: ndlocr-lite-web/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+        working-directory: ndlocr-lite-web
+
+      - name: Copy ONNX models
+        run: cp src/model/*.onnx ndlocr-lite-web/public/models/
+
+      - name: Copy WASM files
+        run: |
+          cp ndlocr-lite-web/node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.wasm ndlocr-lite-web/public/
+          cp ndlocr-lite-web/node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.mjs ndlocr-lite-web/public/
+          cp ndlocr-lite-web/node_modules/onnxruntime-web/dist/ort-wasm-simd.wasm ndlocr-lite-web/public/
+          cp ndlocr-lite-web/node_modules/onnxruntime-web/dist/ort-wasm-simd.mjs ndlocr-lite-web/public/
+
+      - name: Build
+        run: npm run build
+        working-directory: ndlocr-lite-web
+        env:
+          VITE_BASE_URL: /${{ github.event.repository.name }}/
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ndlocr-lite-web/dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
